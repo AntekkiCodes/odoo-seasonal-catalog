@@ -1,0 +1,23 @@
+<odoo>
+    <template id="badges" name="Seasonal badges">
+        <div class="d-flex flex-wrap gap-1 mb-2">
+            <span t-if="product.is_new" class="badge text-bg-primary">New</span>
+            <span t-if="product.is_in_season" class="badge text-bg-success">In season</span>
+            <span t-if="product.stock_status == 'in'" class="badge text-bg-light border">In stock</span>
+            <span t-if="product.stock_status == 'low'" class="badge text-bg-warning">Low stock</span>
+            <span t-if="product.stock_status == 'out'" class="badge text-bg-secondary">Out of stock</span>
+        </div>
+    </template>
+
+    <template id="products_item" inherit_id="website_sale.products_item">
+        <xpath expr="//h6[hasclass('o_wsale_products_item_title')]" position="after">
+            <t t-call="seasonal_catalog.badges"/>
+        </xpath>
+    </template>
+
+    <template id="product" inherit_id="website_sale.product">
+        <xpath expr="//h1[@itemprop='name']" position="after">
+            <t t-call="seasonal_catalog.badges"/>
+        </xpath>
+    </template>
+</odoo>

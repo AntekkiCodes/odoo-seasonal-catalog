@@ -1,0 +1,54 @@
+<odoo>
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.form.seasonal</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Season" name="season">
+                    <group>
+                        <group>
+                            <field name="new_until"/>
+                            <field name="is_new"/>
+                            <field name="stock_status"/>
+                        </group>
+                        <group>
+                            <field name="in_season_start"/>
+                            <field name="in_season_end"/>
+                            <field name="is_in_season"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_tree_view" model="ir.ui.view">
+        <field name="name">product.template.list.seasonal</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_code']" position="after">
+                <field name="is_new" optional="show"/>
+                <field name="is_in_season" optional="show"/>
+                <field name="stock_status" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_search_view" model="ir.ui.view">
+        <field name="name">product.template.search.seasonal</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="filter_new" string="New" domain="[('is_new', '=', True)]"/>
+                <filter name="filter_in_season" string="In season" domain="[('is_in_season', '=', True)]"/>
+                <filter name="filter_low_stock" string="Low stock"
+                        domain="[('is_storable', '=', True), ('qty_available', '&gt;', 0), ('qty_available', '&lt;=', 10)]"/>
+                <filter name="filter_out_of_stock" string="Out of stock"
+                        domain="[('is_storable', '=', True), ('qty_available', '&lt;=', 0)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

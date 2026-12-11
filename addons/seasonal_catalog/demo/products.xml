@@ -1,0 +1,46 @@
+<odoo noupdate="1">
+    <record id="demo_apples" model="product.template">
+        <field name="name">Honeycrisp Apples</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">4.50</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">1</field>
+        <field name="in_season_start">9</field>
+        <field name="in_season_end">2</field>
+    </record>
+
+    <record id="demo_pumpkins" model="product.template">
+        <field name="name">Pie Pumpkins</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">6.00</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">1</field>
+        <field name="in_season_start">9</field>
+        <field name="in_season_end">10</field>
+    </record>
+
+    <record id="demo_strawberries" model="product.template">
+        <field name="name">Field Strawberries</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">5.00</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">1</field>
+        <field name="in_season_start">6</field>
+        <field name="in_season_end">7</field>
+    </record>
+
+    <record id="demo_cider" model="product.template">
+        <field name="name">Fresh Apple Cider</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">8.00</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">1</field>
+        <field name="new_until" eval="(datetime.today() + timedelta(days=30)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <function model="seasonal.catalog.demo" name="_load_stock"/>
+</odoo>
