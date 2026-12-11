@@ -1,9 +1,6 @@
-<<<<<<< HEAD
-# odoo-seasonal-catalog
-=======
 # Seasonal Catalog
 
-A custom module for **Odoo 18 Community** that keeps an online produce catalog current. Shop visitors see which products are new, in season, low on stock or out of stock.
+A custom module for Odoo 18 Community that keeps an online produce catalog current. Shop visitors see which products are new, in season, low on stock or out of stock.
 
 ## Features
 - **Badges** on the shop grid and product page: New, In season, Low stock, Out of stock
@@ -29,4 +26,3 @@ Demo products load when the database is first created with demo data, which is t
 ```bash
 docker compose run --rm odoo -d shop -u seasonal_catalog --test-enable --test-tags /seasonal_catalog --stop-after-init
 ```
->>>>>>> ac3a42e (Add seasonal catalog module for Odoo 18)
