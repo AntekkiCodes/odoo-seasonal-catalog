@@ -1,0 +1,1 @@
+# odoo-seasonal-catalog
